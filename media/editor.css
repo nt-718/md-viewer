@@ -1,0 +1,264 @@
+:root {
+    --bg-color: var(--vscode-editor-background);
+    --text-color: var(--vscode-editor-foreground);
+    --link-color: var(--vscode-textLink-foreground);
+    --code-bg: var(--vscode-textCodeBlock-background);
+    --border-color: var(--vscode-panel-border);
+    --heading-color: var(--vscode-foreground);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+    font-size: var(--vscode-font-size, 14px);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    padding: 20px 40px;
+    margin: 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#editor {
+    outline: none;
+    min-height: 100vh;
+}
+
+#editor:focus {
+    outline: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-color);
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.3em;
+}
+
+h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.3em;
+}
+
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+
+p { margin: 1em 0; }
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+code {
+    font-family: var(--vscode-editor-font-family, 'Consolas', 'Courier New', monospace);
+    font-size: 0.9em;
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+}
+
+pre {
+    background-color: var(--code-bg);
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+ul, ol {
+    padding-left: 2em;
+    margin: 1em 0;
+}
+
+li {
+    margin: 0.25em 0;
+}
+
+blockquote {
+    margin: 1em 0;
+    padding: 0.5em 1em;
+    border-left: 4px solid var(--link-color);
+    background-color: var(--code-bg);
+}
+
+blockquote p {
+    margin: 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--code-bg);
+    font-weight: 600;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 2em 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 0.5em 0;
+    display: block;
+}
+
+/* Task list */
+.task-list-item {
+    list-style: none;
+    margin-left: -1.5em;
+}
+
+.task-list-item input[type="checkbox"] {
+    margin-right: 0.5em;
+    cursor: pointer;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    position: relative;
+    top: -0.1em;
+}
+
+/* Highlight */
+mark {
+    background-color: rgba(255, 220, 0, 0.4);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 0.15em;
+}
+
+/* Footnotes */
+.footnote-ref {
+    color: var(--link-color);
+    font-size: 0.75em;
+    vertical-align: super;
+    cursor: default;
+}
+
+.footnote-def {
+    font-size: 0.9em;
+    color: var(--vscode-descriptionForeground, inherit);
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5em;
+    margin-top: 0.25em;
+}
+
+.footnote-def sup {
+    color: var(--link-color);
+    margin-right: 0.3em;
+}
+
+/* Table of Contents */
+.toc {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75em 1em;
+    margin: 1em 0;
+    background-color: var(--code-bg);
+    display: block;
+}
+
+.toc::before {
+    content: '目次';
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+    color: var(--heading-color);
+}
+
+.toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-list li {
+    margin: 0.2em 0;
+    font-size: 0.9em;
+    color: var(--link-color);
+}
+
+.toc-empty {
+    font-size: 0.9em;
+    opacity: 0.6;
+}
+
+/* Details / Summary */
+details {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    margin: 1em 0;
+}
+
+summary {
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.25em 0;
+    user-select: none;
+}
+
+summary:hover {
+    color: var(--link-color);
+}
+
+details[open] summary {
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5em;
+}
+
+/* Math styles */
+.math-block {
+    display: block;
+    margin: 1.5em 0;
+    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.math-inline {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0 0.2em;
+}
+
+/* Ensure KaTeX internal elements are not affected by global box-sizing if necessary */
+.katex {
+    font-size: 1.1em;
+}
+
